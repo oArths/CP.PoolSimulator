@@ -350,7 +350,7 @@ export default function PoolSimulator() {
                                                 className="flex flex-col items-center gap-2.5 justify-center"
                                             >
                                                 <figure className="w-20 h-fit">
-                                                    <img src={`./imgs/${item.imagePath}`} alt="" width={80} height={46} className="w-full h-auto" />
+                                                    <div className="w-20 h-11 rounded-md border border-gray-300" style={{ backgroundColor: item?.color ?? "#FF0000" }} />
                                                 </figure>
                                                 <p className="text-400-16 text-neutral-gray">
                                                     {item.name}
@@ -375,6 +375,7 @@ export default function PoolSimulator() {
                         <h2 className="text-600-28 text-primary-blue">Visualização 2D</h2>
                         <div className="bg-aqua-light rounded-2xl px-7 py-10 my-auto">
                             <div className="flex flex-col items-center">
+
                                 <PoolOutline
                                     texture={
                                         showDeckColors && deck
@@ -386,17 +387,18 @@ export default function PoolSimulator() {
                                     {FormatIcon && (
                                         <FormatIcon className="w-9/12 h-full stroke-cp-life-cyan fill-cp-life-cyan  " />
                                     )}
-                                    <p className="absolute text-graphite text-600-14 bottom-8">
-                                        PISCINA {fmt(poolWidth)} X {fmt(poolHeight)} {unit}
-                                    </p>
+
                                 </PoolOutline>
                                 {actualStep !== "Formato" &&
                                     actualStep !== "Medidas" &&
                                     actualStep !== "Produto" && (
                                         <p className="text-primary-blue  relative top-3 text-400-12 md:text-400-14">
-                                            {gate?.type} 
+                                            {gate?.type}
                                         </p>
                                     )}
+                                <p className=" text-graphite text-400-12  relative top-3 ">
+                                    {fmt(poolWidth)} X {fmt(poolHeight)} {unit}
+                                </p>
                             </div>
                         </div>
                         {actualStep === "Medidas" && (

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".25" numOctaves="2" seed="5"/>
+    <feColorMatrix values="0 0 0 0 .30  0 0 0 0 .28  0 0 0 0 .25  0 0 0 .35 0"/>
+  </filter>
+  <pattern id="pedras" width="32" height="32" patternUnits="userSpaceOnUse">
+    <rect width="32" height="32" fill="#b3aca0"/>
+    <rect x=".6" y=".6" width="14.8" height="14.8" fill="#cfc9bd"/>
+    <rect x="16.6" y=".6" width="14.8" height="14.8" fill="#c4beb2"/>
+    <rect x=".6" y="16.6" width="14.8" height="14.8" fill="#c6c0b4"/>
+    <rect x="16.6" y="16.6" width="14.8" height="14.8" fill="#cdc7bb"/>
+  </pattern>
+</defs>
+<rect width="240" height="160" fill="url(#pedras)"/>
+<rect width="240" height="160" filter="url(#grain)" opacity=".18"/>
+</svg>

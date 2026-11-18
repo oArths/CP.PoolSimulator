@@ -44,7 +44,7 @@
         ],
         "deck": [
             {
-                "name": "Pedra natural",
+                "name": "Porcelanato",
                 "imagePath": "amostraPedraNatural.png",
                 "texture": "pedra-natural.svg"
             },
@@ -62,28 +62,54 @@
                 "name": "Cimento",
                 "imagePath": "amostraCimento.png",
                 "texture": "cimento.svg"
+            },
+            {
+                "name": "Grama",
+                "imagePath": "grama.svg",
+                "texture": "grama.svg"
+            },
+            {
+                "name": "Pedra Portuguesa",
+                "imagePath": "pedra-portuguesa.svg",
+                "texture": "pedra-portuguesa.svg"
             }
         ],
         "display": [
             {
                 "name": "Grafite",
-                "imagePath": "amostraGrafite.png",
                 "color": "#2C3643"
             },
             {
                 "name": "Cinza",
-                "imagePath": "amostraCinza.png",
                 "color": "#6F788C"
             },
             {
                 "name": "Areia",
-                "imagePath": "amostraAreia.png",
                 "color": "#CBBDA7"
             },
             {
                 "name": "Branco",
-                "imagePath": "amostraBranco.png",
                 "color": "#FDFDFD"
+            },
+            {
+                "name": "Preta",
+                "color": "#000000"
+            },
+            {
+                "name": "Marrom",
+                "color": "#8B4513"
+            },
+            {
+                "name": "Bege",
+                "color": "#F5F5DC"
+            },
+            {
+                "name": "Cinza prateado",
+                "color": "#C0C0C0"
+            },
+            {
+                "name": "Azul marinho",
+                "color": "#000080"
             }
         ]
     }

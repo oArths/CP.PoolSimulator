@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+<defs>
+  <filter id="blades" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55 .06" numOctaves="3" seed="4"/>
+    <feColorMatrix values="0 0 0 0 .28  0 0 0 0 .44  0 0 0 0 .16  0 0 0 .9 0"/>
+  </filter>
+  <filter id="tips" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".7 .1" numOctaves="2" seed="11"/>
+    <feColorMatrix values="0 0 0 0 .58  0 0 0 0 .74  0 0 0 0 .34  0 0 0 .55 0"/>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+</defs>
+<rect width="240" height="160" fill="#5a8039"/>
+<ellipse cx="58" cy="52" rx="48" ry="26" fill="#4a6d2f" opacity=".35" filter="url(#soft)"/>
+<ellipse cx="176" cy="112" rx="52" ry="28" fill="#4a6d2f" opacity=".3" filter="url(#soft)"/>
+<rect width="240" height="160" filter="url(#blades)" opacity=".5"/>
+<rect width="240" height="160" filter="url(#tips)" opacity=".3"/>
+</svg>

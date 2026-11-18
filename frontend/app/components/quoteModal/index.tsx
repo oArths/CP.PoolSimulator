@@ -142,8 +142,9 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                                 title="Resumo da configuração"
                                 description="Confira todos os detalhes escolhidos para sua cerca."
                             />
-                            <div className="bg-aqua-light rounded-2xl px-7 py-10 my-auto">
+                            <div className="bg-aqua-light rounded-2xl px-7 py-7 my-auto">
                                 <div className="flex flex-col items-center">
+
                                     <PoolOutline
                                         texture={deck ? `./imgs/${deck.texture}` : undefined}
                                         outlineColor={display?.color}
@@ -151,15 +152,17 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                                         {FormatIcon && (
                                             <FormatIcon className="w-9/12 h-full stroke-cp-life-cyan fill-cp-life-cyan  " />
                                         )}
-                                        <p className="absolute text-graphite text-600-14 bottom-8">
-                                            PISCINA {fmt(metrics.width)} X {fmt(metrics.height)} {unit}
-                                        </p>
                                     </PoolOutline>
                                     {gate && (
                                         <p className="text-primary-blue text-400-14 relative top-3">
                                             {gate.type}
                                         </p>
+
                                     )}
+
+                                    <p className=" text-graphite text-400-12 relative top-3">
+                                         {fmt(metrics.width)} X {fmt(metrics.height)} {unit}
+                                    </p>
                                 </div>
                             </div>
                             <div className="flex flex-col gap-4">
@@ -187,10 +190,7 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                                         <span className="flex flex-row gap-1 items-center justify-center">
                                             <img
                                                 className="w-3 h-3 rounded-sm"
-                                                src={`./imgs/${display?.imagePath}`}
-                                                alt=""
-                                                width={80}
-                                                height={46}
+                                                style={{ backgroundColor: display?.color ?? "#000000" }}
                                             />
                                             <p className="text-400-14 text-graphite">
                                                 {display?.name}
@@ -463,7 +463,7 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                                 onClick={onClose}
                                 className="button-outline w-full sm:w-fit"
                             >
-                                Voltar à Configuração 
+                                Voltar à Configuração
                             </button>
                             <button
                                 type="button"

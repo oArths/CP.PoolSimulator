@@ -21,7 +21,6 @@ interface PoolDeck {
 
 interface PoolDisplay {
     name: string;
-    imagePath: string
     color: string;
 }
 
