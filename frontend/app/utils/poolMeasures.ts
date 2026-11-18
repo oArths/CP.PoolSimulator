@@ -16,7 +16,7 @@ export function getPoolMetrics(
     gap: number,
     unit: MeasureUnit,
 ) {
-    // shortcut: área retangular; oval/rim/L seguem usando a caixa delimitadora até haver fórmula própria
+    // shortcut: área retangular; oval/rim/L/U seguem usando a caixa delimitadora até haver fórmula própria
     const unitPerMeter = unit === "Metros" ? 1 : 100;
     const w = roundUpMeasure(width, unit) * unitPerMeter;
     const h = roundUpMeasure(height, unit) * unitPerMeter;
