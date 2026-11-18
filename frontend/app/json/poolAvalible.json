@@ -34,11 +34,11 @@
         ],
         "gates": [
             {
-                "type": "Portão manual",
+                "type": "Portão automático",
                 "component": "RectanglePoolFormat"
             },
             {
-                "type": "Portão automático",
+                "type": "Portão manual",
                 "component": "RectanglePoolFormat"
             }
         ],

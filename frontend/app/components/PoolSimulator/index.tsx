@@ -11,6 +11,7 @@ import StepNav from "./StepNav";
 import { STEPS } from "./steps";
 import { SectionTitle, SelectableCard } from "../ui";
 import { usePoolStore } from "@/app/store/poolStore";
+import { getPoolMetrics } from "@/app/utils/poolMeasures";
 import QuoteModal from "../quoteModal";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -46,13 +47,17 @@ export default function PoolSimulator() {
 
     const decimals = measure === "Metros" ? 2 : 0;
     const unit = measure === "Metros" ? "m" : "cm";
-    const fmt = (value: number) => value.toFixed(decimals);
+    const fmt = (value: number) => value.toFixed(decimals).replace(".", ",");
     const w = Number(width ?? 0) || 0;
     const h = Number(heigth ?? 0) || 0;
     const g = Number(gap ?? 0) || 0;
-    const area = w * h;
     // cerca = perímetro da linha de cerca, deslocada g em todos os lados
-    const fence = 2 * (w + 2 * g) + 2 * (h + 2 * g);
+    const { width: poolWidth, height: poolHeight, area, fence } = getPoolMetrics(
+        w,
+        h,
+        g,
+        measure,
+    );
 
     const toggleMeasure = (next: "Metros" | "Centimetros") => {
         if (next === measure) return;
@@ -384,7 +389,7 @@ export default function PoolSimulator() {
                                         <FormatIcon className="w-9/12 h-full stroke-cp-life-cyan fill-cp-life-cyan  " />
                                     )}
                                     <p className="absolute text-graphite text-600-14 bottom-8">
-                                        PISCINA {fmt(w)} X {fmt(h)} {unit}
+                                        PISCINA {fmt(poolWidth)} X {fmt(poolHeight)} {unit}
                                     </p>
                                 </PoolOutline>
                                 {actualStep !== "Formato" &&

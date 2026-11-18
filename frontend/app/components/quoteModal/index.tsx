@@ -8,6 +8,7 @@ import Modal from "../modal";
 import { Field, SectionTitle, SummaryRow } from "../ui";
 import { usePoolStore } from "@/app/store/poolStore";
 import { quoteSchema } from "@/app/store/poolStore/quoteSchema";
+import { getPoolMetrics } from "@/app/utils/poolMeasures";
 import { toast } from "react-toastify";
 import { X } from "lucide-react";
 
@@ -64,15 +65,18 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
 
     const decimals = measure === "Metros" ? 2 : 0;
     const unit = measure === "Metros" ? "m" : "cm";
-    const fmt = (value: number) => value.toFixed(decimals);
+    const fmt = (value: number) => value.toFixed(decimals).replace(".", ",");
     const w = Number(width ?? 0) || 0;
     const h = Number(heigth ?? 0) || 0;
     const g = Number(gap ?? 0) || 0;
-    const area = w * h;
-    const fence = 2 * (w + 2 * g) + 2 * (h + 2 * g);
+    const metrics = getPoolMetrics(w, h, g, measure);
     const FormatIcon = format ? poolFormatComponents[format.component] : null;
 
     const submitQuote = () => {
+        if (metrics.width <= 0 || metrics.height <= 0) {
+            toast.error("Informe as medidas da piscina antes de solicitar o orçamento.");
+            return;
+        }
         const result = quoteSchema.safeParse({
             fullName,
             whatsapp,
@@ -147,7 +151,7 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                                             <FormatIcon className="w-9/12 h-full stroke-cp-life-cyan fill-cp-life-cyan  " />
                                         )}
                                         <p className="absolute text-graphite text-600-14 bottom-8">
-                                            PISCINA {fmt(w)} X {fmt(h)} {unit}
+                                            PISCINA {fmt(metrics.width)} X {fmt(metrics.height)} {unit}
                                         </p>
                                     </PoolOutline>
                                     {gate && (
@@ -194,16 +198,19 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                             <div className="flex flex-col gap-4">
                                 <SummaryRow
                                     label="Dimensões da piscina"
-                                    value={`${fmt(w)} X ${fmt(h)} ${unit}`}
+                                    value={`${fmt(metrics.width)} X ${fmt(metrics.height)} ${unit}`}
                                 />
-                                <SummaryRow label="Distância da piscina até a cerca" value={gap} />
+                                <SummaryRow
+                                    label="Distância da piscina até a cerca"
+                                    value={`${fmt(g)} ${unit}`}
+                                />
                                 <SummaryRow
                                     label="Área da piscina"
-                                    value={`${fmt(area)} ${unit}²`}
+                                    value={`${fmt(metrics.area)} ${unit}²`}
                                 />
                                 <SummaryRow
                                     label="Perímetro da cerca"
-                                    value={`${fmt(fence)} ${unit}`}
+                                    value={`${fmt(metrics.fence)} ${unit}`}
                                     highlight
                                 />
                             </div>
@@ -432,7 +439,7 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
                                 onClick={onClose}
                                 className="button-outline"
                             >
-                                Voltar à Configuração
+                                Voltar à Configuração 
                             </button>
                             <button
                                 type="button"
