@@ -13,8 +13,6 @@ import { SectionTitle, SelectableCard } from "../ui";
 import { usePoolStore } from "@/app/store/poolStore";
 import { getPoolMetrics } from "@/app/utils/poolMeasures";
 import QuoteModal from "../quoteModal";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 const poolFormatComponents: Record<
     string,
@@ -126,8 +124,8 @@ export default function PoolSimulator() {
             <section className="flex flex-col items-center justify-center w-11/12 h-fit gap-7 mb-20">
                 <StepIndicator currentIndex={stepIndex} />
 
-                <div className="grid grid-cols-2 gap-7 flex-1 w-full h-fit">
-                    <div className="card flex flex-col gap-4 w-full h-full">
+                <div className="flex flex-col-reverse lg:grid  lg:grid-cols-2 gap-7 flex-1 w-full h-fit">
+                    <div className="card flex flex-col gap-4 w-full h-full order-1">
                         {actualStep === "Formato" && (
                             <>
                                 <SectionTitle
@@ -142,14 +140,14 @@ export default function PoolSimulator() {
                                                 key={item.name}
                                                 selected={format?.name === item.name}
                                                 onClick={() => setField("format", item)}
-                                                className="flex flex-col items-center justify-center gap-3"
+                                                className="flex flex-col items-center justify-center gap-3 "
                                             >
                                                 {Icon ? (
-                                                    <Icon className="fill-transparent stroke-primary-blue" />
+                                                    <Icon className="fill-transparent stroke-primary-blue w-[90%]" />
                                                 ) : null}
-                                                <h4 className="text-400-14 text-graphite">
+                                                <p className="text-400-14 text-graphite">
                                                     {item.name}
-                                                </h4>
+                                                </p>
                                             </SelectableCard>
                                         );
                                     })}
@@ -250,9 +248,9 @@ export default function PoolSimulator() {
                                             onClick={() => setField("surrounded", item)}
                                             className="flex flex-col items-start gap-2.5 justify-center"
                                         >
-                                            <h2 className="text-600-22 text-primary-blue">
+                                            <p className="text-600-22 text-primary-blue">
                                                 {item.type}
-                                            </h2>
+                                            </p>
                                             <p className="text-400-16 text-neutral-gray">
                                                 {item.description}
                                             </p>
@@ -269,7 +267,7 @@ export default function PoolSimulator() {
                                     <label className="text-600-14 font-medium text-graphite">
                                         Tipo de portão
                                     </label>
-                                    <div className="flex flex-row gap-3">
+                                    <div className="grid grid-cols-2 gap-3">
                                         {poolItems[0].gates.map((item) => {
                                             const Icon = poolFormatComponents[item.component];
                                             return (
@@ -277,16 +275,16 @@ export default function PoolSimulator() {
                                                     key={item.type}
                                                     selected={item.type === gate?.type}
                                                     onClick={() => setField("gate", item)}
-                                                    className="flex flex-col items-center gap-2.5 justify-center"
+                                                    className="flex flex-col items-center gap-2.5 justify-center "
                                                 >
                                                     <p className="text-400-16 text-neutral-gray">
                                                         {Icon ? (
                                                             <Icon className="fill-transparent stroke-primary-blue" />
                                                         ) : null}
                                                     </p>
-                                                    <h2 className="text-400-14 text-primary-blue font-semibold">
+                                                    <p className="text-400-14 text-primary-blue font-semibold text-center">
                                                         {item.type}
-                                                    </h2>
+                                                    </p>
                                                 </SelectableCard>
                                             );
                                         })}
@@ -324,7 +322,7 @@ export default function PoolSimulator() {
                                                 className="flex flex-col items-center gap-2.5 justify-center"
                                             >
                                                 <figure className="w-20 h-fit">
-                                                    <img src={`./imgs/${item.imagePath}`} />
+                                                    <img src={`./imgs/${item.imagePath}`} alt="" width={80} height={46} className="w-full h-auto" />
                                                 </figure>
                                                 <p className="text-400-16 text-neutral-gray">
                                                     {item.name}
@@ -352,7 +350,7 @@ export default function PoolSimulator() {
                                                 className="flex flex-col items-center gap-2.5 justify-center"
                                             >
                                                 <figure className="w-20 h-fit">
-                                                    <img src={`./imgs/${item.imagePath}`} />
+                                                    <img src={`./imgs/${item.imagePath}`} alt="" width={80} height={46} className="w-full h-auto" />
                                                 </figure>
                                                 <p className="text-400-16 text-neutral-gray">
                                                     {item.name}
@@ -373,7 +371,7 @@ export default function PoolSimulator() {
                         />
                     </div>
 
-                    <div className="card flex flex-col w-full h-full">
+                    <div className="card flex flex-col w-full h-full order-2">
                         <h2 className="text-600-28 text-primary-blue">Visualização 2D</h2>
                         <div className="bg-aqua-light rounded-2xl px-7 py-10 my-auto">
                             <div className="flex flex-col items-center">
@@ -395,31 +393,31 @@ export default function PoolSimulator() {
                                 {actualStep !== "Formato" &&
                                     actualStep !== "Medidas" &&
                                     actualStep !== "Produto" && (
-                                        <p className="text-primary-blue text-400-14 relative top-3">
-                                            {gate?.type}
+                                        <p className="text-primary-blue  relative top-3 text-400-12 md:text-400-14">
+                                            {gate?.type} 
                                         </p>
                                     )}
                             </div>
                         </div>
                         {actualStep === "Medidas" && (
                             <div className="flex flex-row gap-2">
-                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue">
+                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue text-400-12 md:text-400-14">
                                     Área • {fmt(area)} {unit}²
                                 </p>
-                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue">
+                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue text-400-12 md:text-400-14">
                                     Cerca • {fmt(fence)} {unit}
                                 </p>
-                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue">
+                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue text-400-12 md:text-400-14">
                                     Distância • {fmt(g)} {unit}
                                 </p>
                             </div>
                         )}
                         {actualStep === "Produto" && (
                             <div className="flex flex-row gap-2">
-                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue">
+                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue text-400-12 md:text-400-14 ">
                                     {surrounded?.type}
                                 </p>
-                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue">
+                                <p className="tag bg-aqua-light border-cp-life-cyan text-primary-blue text-400-12 md:text-400-14">
                                     {gate?.type}
                                 </p>
                             </div>
@@ -429,7 +427,6 @@ export default function PoolSimulator() {
 
                 {isQuoteOpen && <QuoteModal onClose={() => setIsQuoteOpen(false)} />}
             </section>
-            <ToastContainer position="top-right" autoClose={4000} />
         </>
     );
 }

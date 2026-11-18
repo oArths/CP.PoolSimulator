@@ -171,6 +171,7 @@ span,
 label {
   user-select: none;
 }
+
 button {
   cursor: pointer;
 }
@@ -178,13 +179,13 @@ button {
 @layer components {
   .button-outline,
   .button-primary {
-    @apply rounded-xl px-5 py-3.5 gap-2 w-fit  text-600-14 cursor-pointer;
+    @apply rounded-xl px-5 py-3.5 gap-2 w-fit text-400-12 md:text-600-14 cursor-pointer;
   }
   .button-outline {
     @apply text-primary-blue border border-primary-blue;
   }
   .button-primary {
-    @apply bg-cp-life-cyan text-white;
+    @apply bg-primary-blue text-off-white;
   }
   .card {
     @apply p-6 rounded-[20px] border border-border-gray shadow-[0px_2px_8px_0px_#0F263814] gap-4 w-fit h-fit;
