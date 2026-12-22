@@ -9,7 +9,6 @@ import { Field, SectionTitle, SummaryRow } from "../ui";
 import { usePoolStore } from "@/app/store/poolStore";
 import { quoteSchema } from "@/app/store/poolStore/quoteSchema";
 import { getPoolMetrics } from "@/app/utils/poolMeasures";
-import { toast } from "react-toastify";
 import { X } from "lucide-react";
 
 const poolFormatComponents: Record<
@@ -75,7 +74,10 @@ export default function QuoteModal({ onClose }: { onClose: () => void }) {
 
     const submitQuote = () => {
         if (metrics.width <= 0 || metrics.height <= 0) {
-            toast.error("Informe as medidas da piscina antes de solicitar o orçamento.");
+            setStatus({
+                error: true,
+                text: "Informe as medidas da piscina antes de solicitar o orçamento.",
+            });
             return;
         }
         const result = quoteSchema.safeParse({
